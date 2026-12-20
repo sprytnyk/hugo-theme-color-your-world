@@ -5,7 +5,7 @@
 [![Tests](https://github.com/sprytnyk/hugo-theme-color-your-world/actions/workflows/tests.yml/badge.svg)](https://github.com/sprytnyk/hugo-theme-color-your-world/actions/workflows/tests.yml)
 ![AI-assisted](https://img.shields.io/badge/AI-assisted-orange)
 
-A [Hugo](https://gohugo.io/) theme for personal sites and technical blogs. It has dark and light modes in slate colors, puts content on see-through rounded cards under a sticky header, and lets visitors pick their own accent color. It has no analytics and loads no web fonts.
+A [Hugo](https://gohugo.io/) theme for personal sites and technical blogs. Visitors can switch between light and dark modes and pick an accent color for each. It has no analytics and loads no web fonts.
 
 This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-color-your-world) by Raphael Aguiar, with a new design, bug fixes and video support. If you're switching from the original, see [Upgrading from the original theme](#upgrading-from-the-original-theme).
 
@@ -34,7 +34,7 @@ This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-colo
 
 * Dark and light modes. The theme follows the system setting or a site default, and visitors can switch;
 * An accent color picker with your own presets and any custom color, saved per mode;
-* System fonts, so visitors download no web fonts. If the visitor has Inter installed, the theme uses it;
+* System fonts for text and code;
 * A wide content column, so about 90 columns of code fit on desktop without scrolling;
 * Syntax highlighting in Monokai and Solarized styles that pass WCAG AA contrast;
 * Videos in posts, with Markdown or a shortcode;
@@ -129,34 +129,34 @@ hugo --minify
   ignoreSystemSettings = false
 ```
 
-The theme picks the mode in this order: the visitor's choice from the header button, then the system setting, then `isDark`.
+When the page opens, the theme uses the visitor's saved mode, then the system setting, then `isDark`. If the system switches modes while the page is open, the theme follows it and clears the saved mode unless `ignoreSystemSettings` is on. Both saved accent colors stay in place.
 
-Both palettes are in `assets/scss/colors/variables.scss`, based on [Tailwind's](https://tailwindcss.com/docs/colors) *slate* colors. To change them, copy that file to the same path in your site and edit it.
+Light mode uses a white page and dark mode uses navy. Both have a dotted background behind the title. To change the palettes, copy `assets/scss/colors/variables.scss` to the same path in your site and edit it.
 
 ### Accent color
 
-Links, buttons, tags and highlights use the accent color. Visitors can change it from the header:
+The accent color marks links, active menu items, and buttons. Click the color swatch in the header to change it.
 
 ![Accent color menu.](images/color-picker.png)
 
 ```toml
 [params.style]
   # Default accent for each mode
-  darkAccent  = "#60a5fa" # Default is "#60a5fa"
-  lightAccent = "#2563eb" # Default is "#2563eb"
+  darkAccent  = "#8cb4ff"
+  lightAccent = "#1d4ed8"
 
   # Colors offered in the menu, after the two defaults
   # Visitors can still pick any other color with the rainbow swatch
   presets = [ "#34d399", "#059669", "#a78bfa", "#7c3aed", "#f472b6", "#db2777", "#fbbf24", "#d97706", "#fb7185", "#e11d48" ]
 ```
 
-Use 6-digit hex colors, like `#2563eb`. The visitor's browser saves their choice, separately for each mode.
+Use 6-digit hex colors, like `#1d4ed8`. The browser saves each mode's color separately. Resetting the color only affects the current mode. Check that the colors you offer are readable on the page and on the dotted background.
 
 ### Language switch
 
-On multilingual sites, the header shows a switch with one button per language. A button opens the same page in that language. If the page isn't translated, it opens that language's home page.
+On multilingual sites, the header links to each translation of the current page. If a translation is missing, the link opens that language's home page.
 
-The buttons show the first three letters of each `languageName`, like `ENG` and `УКР`. To pick your own:
+The links show the first three letters of each `languageName`, like `ENG` and `УКР`. Set `languageLabel` to choose another label.
 
 ```toml
 [languages.en.params]
@@ -165,7 +165,7 @@ The buttons show the first three letters of each `languageName`, like `ENG` and 
 
 ### Fonts
 
-The theme uses Inter if the visitor has it installed, and the system font (`system-ui`) otherwise, so visitors download no font files.
+The theme uses `system-ui` for headings and body text and `ui-monospace` for code.
 
 To self-host fonts instead:
 
@@ -287,7 +287,7 @@ Pagefind indexes posts and pages, not lists. It skips pages with `sitemapExclude
 
 Comments use [giscus](https://giscus.app/), which stores them in your repo's GitHub Discussions. Visitors sign in with GitHub to comment.
 
-![Comments in dark and light modes.](images/comments.png)
+[See comments in both modes in the previous design.](images/comments.png)
 
 1. Make the repo public, enable Discussions and install the [giscus app](https://github.com/apps/giscus) on it.
 2. Fill in the repo and category on [giscus.app](https://giscus.app/), and copy `data-repo-id` and `data-category-id` from the snippet it makes.
@@ -579,8 +579,8 @@ copyright = "Copyright © 2025, Jane Doe; All rights reserved."
   [params.style]
     isDark               = true    # Default: false
     ignoreSystemSettings = false   # Default: false
-    darkAccent           = "#60a5fa"
-    lightAccent          = "#2563eb"
+    darkAccent           = "#8cb4ff"
+    lightAccent          = "#1d4ed8"
     presets              = [ "#34d399", "#a78bfa", "#f472b6" ]
 
     useCustomChroma             = true   # Default: true
@@ -637,7 +637,7 @@ Sites made for the original theme work as they are, apart from these changes:
   * `paginate = 10` is now `[pagination]` with `pagerSize = 10`. The old form is an error since Hugo 0.128;
   * `[privacy.twitter]` and `[services.twitter]` are now `[privacy.x]` and `[services.x]`.
 * The design is new, with system fonts instead of Oswald and Open Sans.
-* The default accents are now `#60a5fa` and `#2563eb`. Accents set in your config still apply.
+* The default accents are now `#8cb4ff` and `#1d4ed8`. Accents set in your config still apply.
 * If you override `assets/scss/colors/variables.scss` or the font files, start again from the new files, since the variables changed.
 * The color picker is now a menu with your presets, instead of the browser's color input.
 * The theme replaces the `youtube` shortcode. It takes the same params as Hugo's, plus `caption`.
