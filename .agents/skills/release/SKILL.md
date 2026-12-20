@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare and publish a Color Your World Hugo theme release with a signed commit, signed tag, tests and GitHub release notes.
+description: Test and publish a Color Your World Hugo theme release with a signed tag on the latest signed change and release notes on GitHub.
 ---
 
 # Release Color Your World
@@ -10,8 +10,8 @@ pushes, GitHub access, downloads and publication. Stop if a check fails or a pus
 is rejected. Ask before rewriting history or moving a tag.
 
 Sites pull the theme in as a Git submodule or a clone. The version comes from
-the tag. Each release has an empty signed commit on `master`, a signed tag on
-that commit and release notes on GitHub. There are no build artifacts to upload.
+the tag. Tag the last signed change on `master` directly. Never create an
+empty commit for a release. There are no build artifacts to upload.
 
 ## 1. Before you tag
 
@@ -20,6 +20,9 @@ that commit and release notes on GitHub. There are no build artifacts to upload.
   whether a change belongs in the release, ask. Keep `AGENTS.md`, secrets, `public/`,
   `resources/`, `dist/` and scratch files out. Leave agent settings and skills
   out unless the user asks to include them.
+- Before each commit, check that `git diff --cached --stat` shows the intended
+  changes and the message has a Conventional Commits title, a blank line and
+  a descriptive body. Skip the commit if nothing is staged.
 - Let pre-commit hooks run. If `.git/hooks/pre-commit` is missing, run
   `pre-commit run` on the staged files before committing and suggest
   `pre-commit install`. Follow the user's rules for hook downloads. Review
@@ -79,16 +82,18 @@ that commit and release notes on GitHub. There are no build artifacts to upload.
   `!`, say so and ask before you pick the version.
 - `git status --porcelain --untracked-files=no` must print nothing.
 
-## 3. Release commit and signed tag
+## 3. Signed tag
 
-Replace `X.Y.Z` with the version and confirm that `vX.Y.Z` is unused.
-Replace `SUMMARY` with a short description of the release, wrapped at
-72 columns. Use it as the commit body and the annotated tag body.
+Check `git diff --stat PREVIOUS_TAG HEAD` and `git show --stat HEAD`.
+If there are no changes since the last release or the tip is an empty
+commit, stop before tagging and tell the user.
+
+Confirm that `vX.Y.Z` is unused. Replace `X.Y.Z` with the version and
+`SUMMARY` with a short description of the release wrapped at 72 columns.
 
 ```bash
-git commit --allow-empty -S0x5CAFBA6459067347 -m "chore(release): X.Y.Z" -m "SUMMARY"
 git verify-commit HEAD
-git tag -s -u 0x5CAFBA6459067347 -m "X.Y.Z" -m "SUMMARY" vX.Y.Z
+git tag -s -u 0x5CAFBA6459067347 -m "X.Y.Z" -m "SUMMARY" vX.Y.Z HEAD
 git tag -v vX.Y.Z
 ```
 
@@ -104,10 +109,11 @@ git push origin vX.Y.Z
 
 If either push gets rejected, stop and ask. Never force-push.
 
-Wait for the [Tests workflow](../../../.github/workflows/tests.yml) triggered
-by the push to `master` for the exact commit returned by `git rev-parse HEAD`.
-Check that both Hugo versions passed before publishing. Replace `RUN_ID`
-with the matching run's ID.
+Find the [Tests workflow](../../../.github/workflows/tests.yml) run for the
+exact commit returned by `git rev-parse HEAD`. If `master` was already up
+to date, use the existing run for that commit. Pushing a tag alone won't
+start a run. Verify that both Hugo versions passed before publishing.
+Replace `RUN_ID` with the matching run's ID.
 
 ```bash
 gh run list --workflow tests.yml --branch master --event push --commit "$(git rev-parse HEAD)"
