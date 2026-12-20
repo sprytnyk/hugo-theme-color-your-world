@@ -2,38 +2,41 @@
 
   <main>
     <article {{ if not (or .Params.sitemapExclude .Params.noindex) }}data-pagefind-body{{ end }}>
-      <header>
+      {{ if or .Title .Params.categories .Params.tags (not .Date.IsZero) .Params.cover }}
+        <header>
+          {{ with .Title }}
+            <h1>{{ . | emojify }}</h1>
+          {{ end }}
 
-        <h1>{{ .Title | emojify }}</h1>
+          {{ if or .Params.categories .Params.tags }}
+            <div class="terms">
+              <ul>
+                {{- range sort (.GetTerms "categories") ".LinkTitle" "asc" -}}
+                  <li class="category"><a class="btn" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+                {{- end -}}
+                {{- range sort (.GetTerms "tags") ".LinkTitle" "asc" -}}
+                  <li><a class="btn" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+                {{- end -}}
+              </ul>
+            </div>
+          {{- end -}}
 
-        {{ if or .Params.categories .Params.tags }}
-          <div class="terms">
-            <ul>
-              {{- range sort (.GetTerms "categories") ".LinkTitle" "asc" -}}
-                <li class="category"><a class="btn" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-              {{- end -}}
-              {{- range sort (.GetTerms "tags") ".LinkTitle" "asc" -}}
-                <li><a class="btn" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-              {{- end -}}
-            </ul>
-          </div>
-        {{- end -}}
+          {{ if not .Date.IsZero }}
+            <p>
+              {{ if .Date.Equal .Lastmod }}
+                {{ T "publishedOn" }} <time data-pagefind-meta="date[datetime]" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+              {{ else }}
+                {{ T "lastUpdatedOn" }} <time data-pagefind-meta="date[datetime]" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+              {{ end }}
+            </p>
+          {{ end }}
 
-        {{ if not .Date.IsZero }}
-          <p>
-            {{ if .Date.Equal .Lastmod }}
-              {{ T "publishedOn" }} <time data-pagefind-meta="date[datetime]" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
-            {{ else }}
-              {{ T "lastUpdatedOn" }} <time data-pagefind-meta="date[datetime]" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
-            {{ end }}
-          </p>
-        {{ end }}
+          {{ if .Params.cover }}
+            {{ partial "cover" . }}
+          {{ end }}
 
-        {{ if .Params.cover }}
-          {{ partial "cover" . }}
-        {{ end }}
-
-      </header>
+        </header>
+      {{ end }}
 
       {{ partial "table-of-contents" . }}
       {{ partial "processed-content" . }}

@@ -5,9 +5,12 @@
 
   <main class="list">
 
-    {{ partialCached "search-form" . }}
-
-    <h1>{{ .Title }}</h1>
+    <header>
+      {{ with .Title }}
+        <h1>{{ . }}</h1>
+      {{ end }}
+      {{ partialCached "search-form" . }}
+    </header>
 
     <div id="search-info">
       <!-- Info -->

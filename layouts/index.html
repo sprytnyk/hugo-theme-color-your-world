@@ -7,15 +7,17 @@
     {{ if .Content }}
       <article>
 
-        <header>
+        {{ if or .Title .Params.cover }}
+          <header>
+            {{ with .Title }}
+              <h1>{{ . | emojify }}</h1>
+            {{ end }}
 
-          <h1>{{ .Title | emojify }}</h1>
-
-          {{ if .Params.cover }}
-            {{ partial "cover" . }}
-          {{ end }}
-
-        </header>
+            {{ if .Params.cover }}
+              {{ partial "cover" . }}
+            {{ end }}
+          </header>
+        {{ end }}
 
         {{ partial "table-of-contents" . }}
         {{ partial "processed-content" . }}

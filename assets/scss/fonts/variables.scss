@@ -1,15 +1,14 @@
 // Typography
 // System font stacks, so no font files need to be downloaded
 // To use custom fonts, see "Fonts" in the README
-// Inter is used only when it's installed on the visitor's computer
-$heading-font:  'Inter var', Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+$heading-font:  system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 $body-font:     $heading-font;
 $code-font:     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
 $font-size:               16px;
 $heading-scaling-factor:  .25;
 
-$heading-weight:    700;
+$heading-weight:    600;
 $body-bold-weight:  600;
 
-$body-line-height: 1.75;
+$body-line-height: 1.6;

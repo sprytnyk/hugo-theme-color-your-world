@@ -5,8 +5,8 @@
   maxLength = 32
 
 [style]
-  darkAccent  = "#60a5fa"
-  lightAccent = "#2563eb"
+  darkAccent  = "#8cb4ff"
+  lightAccent = "#1d4ed8"
 
   changeTransition = ".3s ease"
 

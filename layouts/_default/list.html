@@ -4,15 +4,21 @@
 
   <!-- Collect pages using the "search" layout -->
   {{ $searchPages := where .Site.RegularPages "Layout" "eq" "search" }}
+  {{ $showSearch := and .Site.Params.Search.enable (gt (len $searchPages) 0) (eq .Kind "section") }}
 
   <main class="list">
 
-    <!-- Display search form before listing posts -->
-    {{ if and .Site.Params.Search.enable (gt (len $searchPages) 0) (eq .Kind "section") }}
-      {{ partialCached "search-form" . .Layout }}
-    {{ end }}
+    {{ if or $heading $showSearch }}
+      <header>
+        {{ with $heading }}
+          <h1>{{ . }}</h1>
+        {{ end }}
 
-    <h1>{{ $heading }}</h1>
+        {{ if $showSearch }}
+          {{ partialCached "search-form" . .Layout }}
+        {{ end }}
+      </header>
+    {{ end }}
 
     {{ if eq .Kind "taxonomy" }}
       {{ if eq .Type "categories" }}
