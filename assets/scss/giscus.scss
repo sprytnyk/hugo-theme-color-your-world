@@ -86,9 +86,9 @@ main .gsc-comment-box-preview {
 
 
 
-// The site's look, like the buttons, fields and menu outside the comments.
-// "main" in front of each rule wins over giscus's own classes, such as
-// "rounded-md" on its buttons
+main .gsc-main {
+  padding-inline: 1px;
+}
 
 main .btn {
   padding: 8px 16px;
@@ -110,9 +110,16 @@ main .btn-primary {
   }
 }
 
-main .BtnGroup-item,
-main .gsc-comment-box-tabs > div:first-child button {
+main .BtnGroup-item {
   padding: 4px 12px;
+}
+
+#__next .gsc-comment-box-tabs > div:first-child button {
+  padding: 4px unquote('min(12px, 2vw)');
+}
+
+main .BtnGroup-item,
+#__next .gsc-comment-box-tabs > div:first-child button {
   border: 0;
   border-radius: 8px;
   font-weight: 600;
@@ -131,6 +138,12 @@ main .gsc-comment-box:not(.gsc-comment-box-is-reply) {
 
 main .gsc-comment-box-tabs {
   border-radius: 11px 11px 0 0;
+}
+
+#__next .gsc-comment-box-tabs > div {
+  display: flex;
+  align-items: center;
+  margin-block: .5rem;
 }
 
 main .gsc-comment .gsc-comment-box-tabs {
