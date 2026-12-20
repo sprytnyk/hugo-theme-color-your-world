@@ -1734,7 +1734,8 @@ dd {
 @include respond-above($mobile-breakpoint) {
   article > pre,
   article > .highlight,
-  article > .katex-display {
+  article > .katex-display,
+  main > .comments {
     margin-inline: -1.5rem;
   }
 }
