@@ -16,6 +16,13 @@ const (
 	giscusBox = `class="giscus[" >]`
 )
 
+func TestUntitledPages(t *testing.T) {
+	s := mainSite(t)
+	s.has("index.html", `<article>\s*<p>Hi everyone!</p>`)
+	s.has("untitled/index.html", `<article[^>]*>\s*<p>A standalone page without a title\.</p>`)
+	s.has("about/index.html", `<h1>About</h1>`)
+}
+
 func TestComments(t *testing.T) {
 	t.Run("on posts", func(t *testing.T) {
 		mainSite(t).has(post, giscusBox)
