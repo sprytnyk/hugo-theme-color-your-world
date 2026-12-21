@@ -9,9 +9,9 @@ A [Hugo](https://gohugo.io/) theme for personal sites and technical blogs. Visit
 
 This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-color-your-world) by Raphael Aguiar, with a new design, bug fixes and video support. If you're switching from the original, see [Upgrading from the original theme](#upgrading-from-the-original-theme).
 
-![A post with CSS examples in dark mode.](images/screenshot.png)
+<img src="images/screenshot.png" width="1056" alt="A post with CSS examples in dark mode.">
 
-![The same post in light mode.](images/screenshot2.png)
+<img src="images/screenshot2.png" width="1056" alt="The same post in light mode.">
 
 ## Contents
 
@@ -137,7 +137,7 @@ Light mode uses a white page and dark mode uses navy. To change the palettes, co
 
 The accent color marks links, active menu items, and buttons. Click the color swatch in the header to change it.
 
-![Accent color menu.](images/color-picker.png)
+<img src="images/color-picker.png" width="278" alt="Accent color menu.">
 
 ```toml
 [params.style]
@@ -164,7 +164,7 @@ To self-host fonts instead:
 
 ### Syntax highlighting
 
-![Syntax highlighting in dark and light modes.](images/syntax-highlight.png)
+<img src="images/syntax-highlight.png" width="864" alt="Syntax highlighting in dark and light modes.">
 
 Dark mode uses Monokai colors from [pygments-high-contrast-stylesheets](https://github.com/mpchadwick/pygments-high-contrast-stylesheets). In light mode, code blocks have a light slate background and a darker border. Keywords are purple, strings are green and numbers are orange. Tabs are 4 columns wide in both modes.
 
