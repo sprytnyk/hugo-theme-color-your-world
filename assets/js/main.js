@@ -173,6 +173,15 @@ metaThemeColor.setAttribute('content', activeAccent);
 
 document.addEventListener('DOMContentLoaded', function() {
 
+  const header = document.querySelector('body > header');
+
+  function updateHeaderHeight() {
+    rootStyle.setProperty('--header-height', header.offsetHeight + 'px');
+  }
+
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header, { box: 'border-box' });
+
   const picker = document.querySelector('.mode-picker');
   const accentToggle = picker.querySelector('.accent-toggle');
   const accentMenu = picker.querySelector('.accent-menu');
