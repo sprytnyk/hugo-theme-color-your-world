@@ -150,7 +150,7 @@ The accent color marks links, active menu items, and buttons. Click the color sw
   presets = [ "#34d399", "#059669", "#a78bfa", "#7c3aed", "#f472b6", "#db2777", "#fbbf24", "#d97706", "#fb7185", "#e11d48" ]
 ```
 
-Use 6-digit hex colors, like `#1d4ed8`. The browser saves each mode's color separately. Resetting the color only affects the current mode. Check that links and buttons are readable in both modes.
+Use 6-digit hex colors, like `#1d4ed8`. The browser saves each mode's color separately. **Reset to default** selects the first circle, the current mode's default. Check that links and buttons are readable in both modes.
 
 ### Fonts
 

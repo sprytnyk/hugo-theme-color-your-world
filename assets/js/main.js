@@ -108,47 +108,24 @@ if (localMode === 'dark') {
 {{ end }}
 
 
+const defaultAccents = {
+  darkAccent: '{{ $defaultDarkAccent }}',
+  lightAccent: '{{ $defaultLightAccent }}'
+};
+
+function accentKey() {
+  return rootElement.dataset.mode === 'dark' ? 'darkAccent' : 'lightAccent';
+}
+
 function getAccent() {
-
-  const currentMode = rootElement.getAttribute('data-mode');
-
-  const localDarkAccent = storage.get('darkAccent');
-  const localLightAccent = storage.get('lightAccent');
-
-  let currentAccent;
-
-  if (currentMode === 'dark') {
-
-    if (localDarkAccent === null) {
-      currentAccent = '{{ $defaultDarkAccent }}';
-    } else {
-      currentAccent = localDarkAccent;
-    }
-
-  } else {
-
-    if (localLightAccent === null) {
-      currentAccent = '{{ $defaultLightAccent }}';
-    } else {
-      currentAccent = localLightAccent;
-    }
-
-  }
+  const key = accentKey();
+  const saved = storage.get(key);
+  const currentAccent = saved ?? defaultAccents[key];
 
   {{ if hugo.IsDevelopment }}
 
-    if (
-      (currentMode === 'dark') &&
-      (storage.get('darkAccent') !== null) ||
-      (currentMode === 'light') &&
-      (storage.get('lightAccent') !== null)
-    ) {
-      console.log('Custom accent color defined. Loading custom ' +
-      currentMode + ' accent (' + currentAccent + ').');
-    } else {
-      console.log('Custom accent color NOT defined. Loading default ' +
-      currentMode + ' accent (' + currentAccent + ').');
-    }
+    console.log('Loading ' + (saved === null ? 'default' : 'custom') +
+      ' ' + rootElement.dataset.mode + ' accent (' + currentAccent + ').');
 
   {{ end }}
 
@@ -328,11 +305,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   {{ end }}
 
-  function accentKey() {
-    return rootElement.getAttribute('data-mode') === 'dark' ?
-      'darkAccent' : 'lightAccent';
-  }
-
   // Apply the active accent color and mark it in the menu
   function updateAccent() {
     const activeAccent = getAccent();
@@ -341,8 +313,12 @@ document.addEventListener('DOMContentLoaded', function() {
     metaThemeColor.setAttribute('content', activeAccent);
 
     const accent = activeAccent.toLowerCase();
+    const defaultColor = defaultAccents[accentKey()].toLowerCase();
 
     swatches.forEach(function(swatch) {
+      if (swatch.dataset.color === defaultColor && swatch.previousElementSibling) {
+        swatch.parentElement.prepend(swatch);
+      }
       swatch.setAttribute('aria-pressed', swatch.dataset.color === accent);
     });
 
@@ -363,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function() {
     accentToggle.setAttribute('aria-expanded', 'true');
 
     const selected = accentMenu.querySelector('[aria-pressed=true]');
-    (selected || swatches[0] || customInput).focus();
+    (selected || accentMenu.querySelector('.swatch[data-color]') || customInput).focus();
   }
 
   function closeMenu(returnFocus) {
