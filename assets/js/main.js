@@ -359,6 +359,16 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!picker.contains(event.target)) {
       closeMenu(false);
     }
+
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      const post = event.target.closest('.posts a.btn');
+      if (post) {
+        post.classList.add('pressed');
+        post.addEventListener('lostpointercapture', function() {
+          post.classList.remove('pressed');
+        }, { once: true });
+      }
+    }
   });
 
   updateAccent();

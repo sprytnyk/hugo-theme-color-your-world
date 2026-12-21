@@ -535,7 +535,7 @@ article .terms ul,
   margin: 0;
   padding: 0;
 
-  li + li {
+  li + li > a.btn {
     border-top: 1px solid var(--bd);
   }
 
@@ -550,7 +550,27 @@ article .terms ul,
     border-radius: 0;
     color: var(--heading);
 
-    &:hover,
+    @media (hover: hover) {
+      &:hover {
+        color: var(--accent);
+      }
+    }
+
+    @media (pointer: coarse) {
+      margin-inline: calc(50% - 50vw);
+      padding-inline: calc(50vw - 50%);
+    }
+
+    @media (pointer: coarse) and (scripting: enabled) {
+      -webkit-tap-highlight-color: transparent;
+      transition: none;
+    }
+
+    &.pressed {
+      background: tint(12%);
+      color: var(--accent);
+    }
+
     &:focus-visible {
       color: var(--accent);
     }
@@ -558,6 +578,7 @@ article .terms ul,
     p {
       flex: 1;
       margin: 0;
+      overflow-wrap: anywhere;
       font-size: 1.125rem;
       line-height: 1.4;
     }
