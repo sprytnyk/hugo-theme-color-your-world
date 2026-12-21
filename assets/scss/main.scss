@@ -359,13 +359,13 @@ body > header {
 
 // MAIN
 main {
-  padding-bottom: 4rem;
+  padding-block: clamp(2rem, 5vw, 3rem) 4rem;
   overflow-wrap: anywhere;
 
   > header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1.5rem;
 
@@ -379,33 +379,14 @@ main {
   }
 }
 
+main > h1,
 main > header,
 article > header {
-  margin-block: 3rem 2rem;
-}
-
-main > article:not(:has(> header)),
-main.list:not(:has(> header)) {
-  margin-top: 3rem;
-}
-
-main > h1,
-main > header:has(> h1),
-article > header:has(> h1) {
-  position: relative;
-  isolation: isolate;
   margin: 0 0 2rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0 50%;
-    margin-inline: -50vw;
-    background: radial-gradient(circle, var(--dots) .8px, transparent 1px) center / 18px 18px, var(--bg-alt);
-    border-bottom: 1px solid var(--bd);
-  }
+main > article > :first-child {
+  margin-top: 0;
 }
 
 .card {
