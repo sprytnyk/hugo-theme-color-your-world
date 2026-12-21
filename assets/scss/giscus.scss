@@ -178,3 +178,43 @@ main .gsc-reply-box {
 main .gsc-reply-box .form-control {
   border-radius: 8px;
 }
+
+@media (max-width: 600px), (pointer: coarse) {
+  main .gsc-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  main .gsc-left-header {
+    flex: 1 1 9rem;
+    row-gap: 2px;
+    white-space: normal;
+  }
+
+  main .gsc-right-header {
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 12px;
+  }
+
+  main .BtnGroup-item {
+    padding: 0;
+  }
+
+  main .BtnGroup-item .btn,
+  #__next .gsc-comment-box-tabs > div:first-child button {
+    min-height: 36px;
+    padding: 6px unquote('min(12px, 3vw)');
+    border-radius: 8px;
+  }
+
+  #__next .gsc-comment-box-tabs > div {
+    margin: 6px;
+  }
+
+  main .gsc-toolbar-item {
+    width: 36px;
+    height: 36px;
+  }
+}
