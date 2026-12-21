@@ -1275,12 +1275,26 @@ article video {
   form {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
   }
 
   label {
     flex-basis: 100%;
     margin: 0 0 .5rem;
+  }
+
+  .search-controls {
+    display: flex;
+    width: 100%;
+    border-radius: $radius-sm;
+
+    &:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    input:focus {
+      outline: none;
+    }
   }
 
   input[name=q] {
@@ -1302,6 +1316,11 @@ article video {
     padding: 0 1.25rem;
 
     border-radius: 0 $radius-sm $radius-sm 0;
+
+    &:focus-visible {
+      outline-color: var(--on-accent);
+      outline-offset: -5px;
+    }
 
     svg {
       width: 1rem;
