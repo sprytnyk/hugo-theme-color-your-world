@@ -53,6 +53,10 @@
         data-input-position="{{ $g.inputPosition | default "bottom" }}"
         data-lang="{{ $g.lang | default site.Language.Lang }}"
         data-loading="{{ $g.loading | default "lazy" }}"
+        {{- if hugo.IsServer }}
+          {{- if not $g.darkTheme }} data-preview-dark{{ end }}
+          {{- if not $g.lightTheme }} data-preview-light{{ end }}
+        {{- end }}
         data-theme-dark="{{ $g.darkTheme | default $themes.dark }}"
         data-theme-light="{{ $g.lightTheme | default $themes.light }}">
       </div>

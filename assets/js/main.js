@@ -196,6 +196,40 @@ document.addEventListener('DOMContentLoaded', function() {
     let giscusScript = null;
     let giscusCurrent = null;
 
+    {{ if hugo.IsServer }}
+      const previewStyles = new Map();
+      let giscusReady = false;
+
+      async function loadPreviewStyle(path) {
+        previewStyles.set(path, null);
+        try {
+          const response = await fetch(path, { mode: 'same-origin', cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error('Cannot load ' + path);
+          }
+          previewStyles.set(path, await response.text());
+        } catch (error) {
+          previewStyles.delete(path);
+          console.error(error);
+          return;
+        }
+        updateComments();
+      }
+
+      function previewTheme(mode, path, accent) {
+        if (giscusReady && !previewStyles.has(path)) {
+          loadPreviewStyle(path);
+        }
+        const css = previewStyles.get(path);
+        if (!css) {
+          return mode + '_high_contrast';
+        }
+
+        const color = /^#[0-9a-f]{6}$/i.test(accent) ? 'main{--cyw-accent:' + accent + '}' : '';
+        return 'data:text/css;charset=utf-8,' + encodeURIComponent(css + color);
+      }
+    {{ end }}
+
     // Theme of the current mode and accent: a giscus theme name or a CSS URL
     function giscusTheme() {
       let theme = rootElement.getAttribute('data-mode') === 'dark' ?
@@ -211,6 +245,13 @@ document.addEventListener('DOMContentLoaded', function() {
       // assets/scss/giscus.scss). giscus only takes one stylesheet, so pass
       // a small one that loads the file and sets the visitor's accent
       const accent = getAccent();
+
+      {{ if hugo.IsServer }}
+        const mode = rootElement.getAttribute('data-mode');
+        if (giscusBox.hasAttribute('data-preview-' + mode)) {
+          return previewTheme(mode, new URL(theme, location.href).pathname, accent);
+        }
+      {{ end }}
 
       if (/\/css\/giscus-(dark|light)\.css$/.test(theme) &&
           /^#[0-9a-f]{6}$/i.test(accent)) {
@@ -240,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!frame) {
         // The giscus script hasn't run yet
         giscusScript.dataset.theme = theme;
-      } else if (frame.classList.contains('giscus-frame--loading')) {
+      } else if (frame.classList.contains('giscus-frame--loading'){{ if hugo.IsServer }} && !giscusReady{{ end }}) {
         // Not loaded yet (lazy loading), so change what it will load
         const src = new URL(frame.src);
         src.searchParams.set('theme', theme);
@@ -252,6 +293,25 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (giscusBox) {
+      {{ if hugo.IsServer }}
+        giscusBox.addEventListener('load', function(event) {
+          if (giscusReady && event.target.matches('iframe.giscus-frame')) {
+            event.target.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: giscusTheme() } } }, giscusOrigin);
+            giscusCurrent = null;
+          }
+        }, true);
+
+        window.addEventListener('message', function(event) {
+          if (event.origin !== giscusOrigin || !event.data?.giscus?.resizeHeight ||
+              event.source !== giscusBox.querySelector('iframe.giscus-frame')?.contentWindow) {
+            return;
+          }
+          giscusReady = true;
+          updateComments();
+        });
+      {{ end }}
+
       giscusScript = document.createElement('script');
       Object.assign(giscusScript.dataset, giscusBox.dataset);
       delete giscusScript.dataset.themeDark;
