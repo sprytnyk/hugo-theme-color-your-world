@@ -1,17 +1,11 @@
-// Solarized Light. The Solarized colors are darkened just enough to pass
-// WCAG AA (4.5:1) on the code background, highlighted lines included
-
 .chroma,
 pre {
-  color: #576d74;
+  color: #17243b;
   background-color: $light-code-background;
+  border-color: var(--bd-strong);
 }
 
-// Inline code stays light, so it doesn't stand out too much in the text
-p code,
-li code,
-td code,
-th code {
+:is(p, li, td, th) code:not(pre > code) {
   color: #0f172a;
   background-color: #f1f5f9;
   box-shadow: inset 0 0 0 1px #e2e8f0;
@@ -26,11 +20,9 @@ th code {
 
 .chroma .lntable {
   border-spacing: 0;
-  //padding: 0;
   margin: 0;
   border: 0;
   width: auto;
-  //overflow: auto;
   display: block;
 }
 
@@ -40,79 +32,80 @@ th code {
   background-color: rgba(15, 23, 42, .06);
 }
 
-.chroma .nb {
-  color: #856400;
-}
-
-.chroma .ge {
-  font-style: italic;
-}
-
-.chroma .gr {
-  color: #ca2522;
-  font-weight: bold;
-}
-
+.chroma .gr,
 .chroma .gs {
   font-weight: bold;
-}
-
-.chroma .x,
-.chroma .kc,
-.chroma .no,
-.chroma .ni,
-.chroma .ne,
-.chroma .se,
-.chroma .gh {
-  color: #b64314;
 }
 
 .chroma .lnt,
 .chroma .ln {
   margin-right: 0.5rem;
   padding: 0 0.5rem 0 1.5rem;
-  color: #5d6b6b;
+  color: #52647a;
 }
 
 .chroma .k,
+.chroma .kd,
 .chroma .kn,
 .chroma .kp,
-.chroma .o,
-.chroma .ow,
-.chroma .cs,
-.chroma .cp,
-.chroma .cpf,
-.chroma .gi {
-  color: #627000;
-}
-
-.chroma .kd,
 .chroma .kr,
-.chroma .bp,
-.chroma .nc,
-.chroma .nd,
-.chroma .nf,
-.chroma .nt,
-.chroma .nv,
-.chroma .gu {
-  color: #1e6ea7;
+.chroma .ow,
+.chroma .cp,
+.chroma .cpf {
+  color: #7025b2;
+  font-weight: bold;
 }
 
 .chroma .kt,
+.chroma .nb,
+.chroma .bp,
+.chroma .nc,
+.chroma .ne {
+  color: #00626c;
+}
+
+.chroma .na,
+.chroma .nd,
+.chroma .nf,
+.chroma .fm,
+.chroma .nt,
+.chroma .nv,
+.chroma .nx,
+.chroma .gu {
+  color: #124dc0;
+}
+
+.chroma .o,
+.chroma .err,
+.chroma .gr,
+.chroma .se,
 .chroma .sr,
 .chroma .gd {
-  color: #ca2522;
+  color: #b21944;
 }
 
 .chroma .s,
 .chroma .sa,
+.chroma .sb,
 .chroma .sc,
+.chroma .sd,
 .chroma .dl,
 .chroma .s2,
+.chroma .sh,
 .chroma .si,
 .chroma .sx,
 .chroma .s1,
 .chroma .ss,
+.chroma .gi {
+  color: #116337;
+}
+
+.chroma .x,
+.chroma .kc,
+.chroma .no,
+.chroma .ni,
+.chroma .gh,
+.chroma .l,
 .chroma .m,
 .chroma .mb,
 .chroma .mf,
@@ -120,14 +113,18 @@ th code {
 .chroma .mi,
 .chroma .il,
 .chroma .mo {
-  color: #1e756e;
+  color: #a33b00;
 }
 
-.chroma .sb,
 .chroma .c,
 .chroma .ch,
 .chroma .cm,
+.chroma .cs,
 .chroma .c1 {
-  color: #5d6b6b;
+  color: #52647a;
+  font-style: italic;
+}
+
+.chroma .ge {
   font-style: italic;
 }
