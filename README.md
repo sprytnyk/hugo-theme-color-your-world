@@ -9,9 +9,9 @@ A [Hugo](https://gohugo.io/) theme for personal sites and technical blogs. Visit
 
 This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-color-your-world) by Raphael Aguiar, with a new design, bug fixes and video support. If you're switching from the original, see [Upgrading from the original theme](#upgrading-from-the-original-theme).
 
-![Dark mode.](images/screenshot.png)
+![A post with CSS examples in dark mode.](images/screenshot.png)
 
-![Light mode.](images/screenshot2.png)
+![The same post in light mode.](images/screenshot2.png)
 
 ## Contents
 
@@ -36,7 +36,7 @@ This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-colo
 * An accent color picker with your own presets and any custom color, saved per mode;
 * System fonts for text and code;
 * A wide content column, so about 90 columns of code fit on desktop without scrolling;
-* Syntax highlighting in Monokai and Solarized styles that pass WCAG AA contrast;
+* Syntax highlighting for dark and light modes;
 * Videos in posts, with Markdown or a shortcode;
 * YouTube embeds that load nothing from YouTube until the visitor presses play;
 * Search via [Pagefind](https://pagefind.app/);
@@ -57,7 +57,7 @@ This is a fork of [Color Your World](https://gitlab.com/rmaguiar/hugo-theme-colo
 
 ## Installation
 
-To add the theme as a Git submodule, run this from your site's folder:
+To add the theme as a Git submodule, run this in your site's root directory.
 
 ```bash
 git submodule add https://github.com/sprytnyk/hugo-theme-color-your-world.git themes/color-your-world
@@ -131,7 +131,7 @@ hugo --minify
 
 When the page opens, the theme uses the visitor's saved mode, then the system setting, then `isDark`. If the system switches modes while the page is open, the theme follows it and clears the saved mode unless `ignoreSystemSettings` is on. Both saved accent colors stay in place.
 
-Light mode uses a white page and dark mode uses navy. Both have a dotted background behind the title. To change the palettes, copy `assets/scss/colors/variables.scss` to the same path in your site and edit it.
+Light mode uses a white page and dark mode uses navy. To change the palettes, copy `assets/scss/colors/variables.scss` to the same path in your site and edit it.
 
 ### Accent color
 
@@ -150,18 +150,7 @@ The accent color marks links, active menu items, and buttons. Click the color sw
   presets = [ "#34d399", "#059669", "#a78bfa", "#7c3aed", "#f472b6", "#db2777", "#fbbf24", "#d97706", "#fb7185", "#e11d48" ]
 ```
 
-Use 6-digit hex colors, like `#1d4ed8`. The browser saves each mode's color separately. Resetting the color only affects the current mode. Check that the colors you offer are readable on the page and on the dotted background.
-
-### Language switch
-
-On multilingual sites, the header links to each translation of the current page. If a translation is missing, the link opens that language's home page.
-
-The links show the first three letters of each `languageName`, like `ENG` and `УКР`. Set `languageLabel` to choose another label.
-
-```toml
-[languages.en.params]
-  languageLabel = "EN"
-```
+Use 6-digit hex colors, like `#1d4ed8`. The browser saves each mode's color separately. Resetting the color only affects the current mode. Check that links and buttons are readable in both modes.
 
 ### Fonts
 
@@ -177,7 +166,7 @@ To self-host fonts instead:
 
 ![Syntax highlighting in dark and light modes.](images/syntax-highlight.png)
 
-Code uses Monokai on a dark slate background in dark mode, and Solarized Light on a light background in light mode. The Monokai colors come from [pygments-high-contrast-stylesheets](https://github.com/mpchadwick/pygments-high-contrast-stylesheets). The Solarized colors are darker than the originals, so they stay readable on a light background. Both pass WCAG AA. Tabs are 4 columns wide.
+Dark mode uses Monokai colors from [pygments-high-contrast-stylesheets](https://github.com/mpchadwick/pygments-high-contrast-stylesheets). In light mode, code blocks have a light slate background and a darker border. Keywords are purple, strings are green and numbers are orange. Tabs are 4 columns wide in both modes.
 
 This needs `noClasses = false` under `[markup.highlight]` in your config. The styles are `dark.scss` and `light.scss` in `assets/scss/colors/chroma/`.
 
@@ -206,10 +195,10 @@ The theme reads these params on top of Hugo's own, like `title`, `date`, `lastmo
 | `disableTitleSeparator` | `true` leaves the site title out of the `<title>` tag. |
 | `sitemapExclude` | `true` leaves the page out of the sitemap and search. |
 | `noindex` | `true` asks search engines not to index the page, and leaves it out of search. |
-| `imgPath`, `videoPath` | Folder in the page bundle where the theme looks for images and videos before the bundle root. |
+| `imgPath`, `videoPath` | Directory in the page bundle where the theme looks for images and videos before the bundle root. |
 | `markupImgClass` | Class for Markdown images: `border` or `borderless`. |
 
-The `archetypes` folder has templates: `default` for posts, `home` for the home page, `katex` for math posts, `page` for standalone pages and `search` for the search page. For example:
+The `archetypes` directory has five templates. Use `default` for posts, `home` for the home page, `page` for standalone pages and `search` for the search page. For a post with math, use `katex`.
 
 ```bash
 hugo new --kind katex posts/my-post.md
@@ -279,15 +268,13 @@ Search runs in the browser with [Pagefind](https://pagefind.app/), which indexes
    npx -y pagefind --site public
    ```
 
-   `hugo server` doesn't run Pagefind. To try search locally, serve the `public` folder, for example with `npx -y pagefind --site public --serve`.
+   `hugo server` doesn't run Pagefind. To try search locally, serve the `public` directory with `npx -y pagefind --site public --serve`.
 
 Pagefind indexes posts and pages, not lists. It skips pages with `sitemapExclude` or `noindex`.
 
 ## Comments
 
 Comments use [giscus](https://giscus.app/), which stores them in your repo's GitHub Discussions. Visitors sign in with GitHub to comment.
-
-[See comments in both modes in the previous design.](images/comments.png)
 
 1. Make the repo public, enable Discussions and install the [giscus app](https://github.com/apps/giscus) on it.
 2. Fill in the repo and category on [giscus.app](https://giscus.app/), and copy `data-repo-id` and `data-category-id` from the snippet it makes.
@@ -309,7 +296,9 @@ The theme builds two CSS files from your palette and default accents: `/css/gisc
 
 To change the colors, copy `assets/scss/giscus.scss` to your site and build every accent shade from `--cyw-accent`. Or point `darkTheme` and `lightTheme` to other files. The theme doesn't pass the accent to files of your own.
 
-giscus loads these files from its own domain, so your server has to send an `Access-Control-Allow-Origin` header with them. GitHub Pages sends it by default. On Netlify and Cloudflare Pages, add a `static/_headers` file:
+To preview changes to `giscus.scss`, run `hugo server` and reload the post. The page loads the compiled CSS and passes it to giscus. You don't need extra headers for this. If you set `darkTheme` or `lightTheme`, giscus uses your choice for that mode instead.
+
+On the published site, the widget on `giscus.app` requests the CSS from your site. Your server has to send an `Access-Control-Allow-Origin` header with the files. GitHub Pages sends it by default. On Netlify and Cloudflare Pages, add a `static/_headers` file:
 
 ```
 /css/giscus-dark.css
@@ -318,19 +307,9 @@ giscus loads these files from its own domain, so your server has to send an `Acc
   Access-Control-Allow-Origin: *
 ```
 
-On other hosts, look up how to add a response header in their docs. For `hugo server`, add this to your config:
+On other hosts, check how to set response headers in their docs. Without the header, the browser blocks the files.
 
-```toml
-[server]
-  [[server.headers]]
-    for = "/css/giscus-*"
-    [server.headers.values]
-      Access-Control-Allow-Origin = "*"
-```
-
-Without the header, the browser blocks the files.
-
-giscus loads only when the visitor scrolls near the comments. Set `loading = "eager"` to load it with the page. Without JavaScript there are no comments. Loading giscus connects the visitor's browser to giscus.app.
+On pages with comments, the browser downloads the script from `giscus.app` when the page opens. By default, it loads the comments frame as you scroll near it. Set `loading = "eager"` to load the frame with the page. Comments require JavaScript.
 
 All the options, with their defaults:
 
@@ -536,14 +515,14 @@ copyright = "Copyright © 2025, Jane Doe; All rights reserved."
   footerText = [ "Built with [Hugo](https://gohugo.io)." ]
 
   # Site cover for Open Graph, Twitter Cards and Schema.org, from
-  # the "assets" folder. Pages without a cover of their own use it
+  # the "assets" directory. Pages without a cover of their own use it
   cover    = "img/cover.jpg"
   coverAlt = "Description of the cover."
 
   # Shows a message in the footer when JavaScript is off (default: false)
   hasNoscriptNotice = true
 
-  # Folders in the page bundle where the theme looks for images and videos
+  # Directories in the page bundle where the theme looks for images and videos
   # before the bundle root. No default for images, "video" for videos.
   # Pages can set them too
   imgPath   = "img"
@@ -629,6 +608,8 @@ copyright = "Copyright © 2025, Jane Doe; All rights reserved."
     minWidth      = 640
 ```
 
+Language links use the first three letters of `languageName`. For `EN` instead of `ENG`, set `languageLabel = "EN"` under `[languages.en.params]`. Missing translations link to that language's home page.
+
 ## Upgrading from the original theme
 
 Sites made for the original theme work as they are, apart from these changes:
@@ -641,7 +622,7 @@ Sites made for the original theme work as they are, apart from these changes:
 * If you override `assets/scss/colors/variables.scss` or the font files, start again from the new files, since the variables changed.
 * The color picker is now a menu with your presets, instead of the browser's color input.
 * The theme replaces the `youtube` shortcode. It takes the same params as Hugo's, plus `caption`.
-* Other languages are in a switch in the header, instead of the "Also available in" line in the footer. The `alsoAvailable` and `and` translations are gone, so a custom footer that uses them needs its own. See [Language switch](#language-switch).
+* Language links moved to the header. Custom footers that use `alsoAvailable` or `and` need to supply those translations.
 * Translation-only page bundles, say with only `index.uk.md`, lose their images on Hugo 0.123 and newer. Files without a language code, like `img/photo.jpg`, now belong to the default language only. To get them back, add an `index.md` to the bundle that Hugo never renders:
 
   ```yaml
@@ -659,7 +640,7 @@ The [commit history](https://github.com/sprytnyk/hugo-theme-color-your-world/com
 To work on the theme, point any Hugo site at your copy:
 
 ```bash
-hugo server --themesDir /path/to/parent/folder --theme hugo-theme-color-your-world
+hugo server --themesDir /path/to/parent/directory --theme hugo-theme-color-your-world
 ```
 
 ### Testing
